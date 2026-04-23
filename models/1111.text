@@ -1,0 +1,28 @@
+//   Schema define korte → ✅ Schema.Types.ObjectId
+// New ID generate korte → ✅ mongoose.Types.ObjectId 
+
+
+// dynamic way populate()
+import { User } from "@/models/user.model";
+import { Course } from "@/models/course.model";
+import { dbConnect } from "@/service/mongo";
+
+export const getCourses = async () => {
+  await dbConnect();
+
+  // Step 1: Course schema থেকে সব ref ফিল্ড বের করা
+  const refs = Object.keys(Course.schema.paths).filter(
+    (key) => Course.schema.paths[key].options.ref,
+  );
+
+  // Step 2: Query বানানো
+  let query = Course.find();
+  refs.forEach((field) => {
+    query = query.populate(field);
+  });
+
+  // Step 3: Query execute করা
+  const courses = await query;
+
+  return courses;
+};

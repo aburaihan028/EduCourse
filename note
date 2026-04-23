@@ -1,0 +1,19 @@
+/* hover	mouse only	❌ unreliable here
+focus	keyboard/mouse	✅ Radix ব্যবহার করে
+highlighted	Radix controlled	✅ BEST */
+
+/* const num = 4.1111111111111;
+
+num.toFixed(2);         // "4.11" ❌ String (quotes আছে)
+parseFloat("4.11");     // 4.11  ✅ Number
+
+// তাই দুটো একসাথে
+parseFloat(num.toFixed(2)); // 4.11 ✅ Number */
+
+// npm i @hello-pangea/dnd
+// npm install @tanstack/react-table
+// npm i react-dropzone
+
+// npm i react-quill  **/react-quill এখনো officially React 19 support করে না। তুমি যদি Next.js 15 + React 19 use করো, তাহলে আমার suggestion: 1. simple + modern → @tiptap/react, 2. advanced/custom editor → lexical
+
+
